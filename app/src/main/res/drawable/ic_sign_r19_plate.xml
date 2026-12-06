@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Placa CONTRAN R-19 (Regulamentação de Velocidade Máxima) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,2 A14,14 0 1,1 15.99,2 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#DC2626"
+        android:strokeWidth="3.2"
+        android:pathData="M16,3.2 A12.8,12.8 0 1,1 15.99,3.2 Z" />
+</vector>

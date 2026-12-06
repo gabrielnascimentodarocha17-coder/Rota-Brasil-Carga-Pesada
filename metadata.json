@@ -1,0 +1,6 @@
+{
+  "name": "Rota Brasil: Carga Pesada",
+  "description": "Simulador de caminhões 3D totalmente offline ambientado nas rodovias e biomas do Brasil com streaming de setores OBB, física avançada, modo a pé, customização brasileira e gestão de transportadora.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,31 @@
+Rota Brasil: Carga Pesada — Atribuições de Ativos 3D, Materiais PBR, Animações e Sinalização
+
+1. Vinish.dev (CC BY 4.0) — https://vinish.dev/free-3d-models/
+   59 modelos GLB em assets/models/*.glb: caminhões, carretas, veículos de tráfego IA, postos de combustível, galpões, placas, árvores, palmeiras e rochas.
+
+2. Mint.gg (CC BY 4.0 / CC0)
+   Composição modular de props de pátio, docas de carga, contêineres e zonas industriais em HighPolySceneryBuilder.
+
+3. 3DAssets.dev (CC0 / Open Assets)
+   Referências estruturais de carrocerias, rodas, barreiras rodoviárias e equipamentos de pista.
+
+4. 1DesignTool (Vetores & Ícones UI)
+   Elementos geométricos e ícones vetoriais limpos para o HUD da cabine e placas em res/drawable.
+
+5. Poly Haven (CC0 1.0) — https://polyhaven.com/
+   Iluminação HDRI/ACES Filmic tone mapping em ShaderProgram e texturas PBR de asfalto e piso industrial em PbrSurfaceTextures.
+
+6. ambientCG (CC0 1.0) — https://ambientcg.com/
+   Mapas de detalhe tileáveis inspirados em Asphalt012, Ground037 (solo laterítico) e Concrete034 + micro-rugosidade especular.
+
+7. Kenney (CC0 1.0) — https://kenney.nl/
+   Direção visual de UI tátil para controles de caminhão, marcadores de rota e infraestrutura modular de rodovia.
+
+8. Wikimedia Commons (Domínio Público / CC BY-SA) — https://commons.wikimedia.org/
+   Padrões oficiais DNIT/CONTRAN brasileiros: escudos de rodovias federais e estaduais (ic_br_highway_shield), marcos quilométricos e placas R-19 (ic_sign_r19_plate).
+
+9. Mesh2Motion (MIT / CC0)
+   Rigging esquelético humanoide articulado (HumanoidRigMesh) para motoristas, manobristas de doca, frentistas e agentes PRF.
+
+10. ActionForge (Open Motion Clips)
+    Clipes procedurais de animação (HumanoidAnimator): caminhada, sinalização de balizamento, abastecimento e postura em repouso.

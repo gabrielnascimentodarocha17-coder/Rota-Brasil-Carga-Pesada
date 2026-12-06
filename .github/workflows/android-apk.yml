@@ -1,0 +1,94 @@
+name: Build Rota Brasil APK & OBB
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Tipo de APK para gerar'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+jobs:
+  build-android:
+    name: Compilar APK & Empacotar OBB (Brasil)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Configurar Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Configurar Python 3 para empacotar OBB
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gerar arquivo OBB de setores do mapa do Brasil
+        run: |
+          mkdir -p build_artifacts/obb
+          python3 scripts/build_obb.py --output build_artifacts/obb/main.1.com.aistudio.rotabrasil.kmpqzx.obb
+
+      - name: Preparar keystore e arquivos de ambiente
+        run: |
+          if [ ! -f "debug.keystore" ] && [ -f "debug.keystore.base64" ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+          if [ ! -f ".env" ] && [ -f ".env.example" ]; then
+            cp .env.example .env
+          fi
+
+      - name: Rodar testes unitários
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Compilar APK Debug
+        if: ${{ github.event.inputs.build_type != 'release' }}
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Compilar APK Release (requer secrets opcionalmente)
+        if: ${{ github.event.inputs.build_type == 'release' }}
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ] && [ -f "my-upload-key.jks" ]; then
+            gradle :app:assembleRelease --no-daemon
+          else
+            echo "Secrets de keystore não configurados; compilando assembleDebug instalável no celular."
+            gradle :app:assembleDebug --no-daemon
+          fi
+
+      - name: Publicar APK para download direto no celular
+        uses: actions/upload-artifact@v4
+        with:
+          name: RotaBrasil-CargaPesada-APK
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: warn
+
+      - name: Publicar arquivo OBB do mapa do Brasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: RotaBrasil-MapaBrasil-OBB
+          path: build_artifacts/obb/*.obb
